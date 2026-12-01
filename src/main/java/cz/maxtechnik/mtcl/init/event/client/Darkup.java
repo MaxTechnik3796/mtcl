@@ -79,6 +79,7 @@ public class Darkup{
 						case "petragoras_mystic_key" -> 3F;//les key
 						case "divine_zephyr_key" -> 4F;//morph key
 						case "halloween26_key" -> 5F;//krev key
+						case "christmax26_winter_fragment" -> 6F;
 						default -> 0F;
 					};
 				}

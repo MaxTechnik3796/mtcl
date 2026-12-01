@@ -33,6 +33,12 @@
 				"mtcl:item_type":5.0
 			},
 			"model":"mtcl:item/krev_key"
+		},
+		{
+			"predicate":{
+				"mtcl:item_type":6.0
+			},
+			"model":"mtcl:item/christmas26_fragment"
 		}
 	]
 }
