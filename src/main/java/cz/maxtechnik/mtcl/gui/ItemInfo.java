@@ -75,7 +75,7 @@ public class ItemInfo extends Screen{
 		copyAllButton.setSkipFocus(true);
 		CodeButton giveButton=this.addRenderableWidget(new CodeButton(width/2-37,height/2+91,Component.translatable("info."+MtclMod.MODID+".code.give"),CodeButton.Texture.GIVE,button->{
 			String serialized=ComponentHandler.extractComponentsToString(this.itemStack,onlyComponentChanges);
-			if(!serialized.isEmpty()) copy("/give @s "+itemRegisterName+" "+serialized+" "+itemStack.getCount());
+			if(!serialized.isEmpty()) copy("/give @s "+itemRegisterName+serialized+" "+itemStack.getCount());
 		}));
 		giveButton.setSkipFocus(true);
 		codeViewer=this.addRenderableWidget(new CodeView(this.font,width/2-205,height/2-111,160,224,(x,y,text)->copy(text)));
