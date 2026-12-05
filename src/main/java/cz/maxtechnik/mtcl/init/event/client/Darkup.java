@@ -2,10 +2,14 @@ package cz.maxtechnik.mtcl.init.event.client;
 
 import cz.maxtechnik.mtcl.MtclMod;
 import cz.maxtechnik.mtcl.MtclModClientConfig;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -14,6 +18,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 import java.util.List;
 @SuppressWarnings("removal")
@@ -29,7 +34,7 @@ public class Darkup{
 	@SubscribeEvent
 	public static void onChatMessage(ClientChatReceivedEvent event){
 		String message=event.getMessage().getString().replaceAll("(?i)§[0-9a-fk-or]","").trim().toLowerCase();
-		if(!MtclModClientConfig.DARKUP_CHAT_FILTER.get()) return;
+		if(!MtclModClientConfig.DARKUP_CHAT_FILTER.get()||!MtclModClientConfig.DARKUP_MODE.get()) return;
 		if(message.isEmpty()){
 			event.setCanceled(true);
 			return;
@@ -84,5 +89,18 @@ public class Darkup{
 					};
 				}
 		));
+	}
+	@SubscribeEvent
+	public static void onScreenInit(ScreenEvent.Init.Post event){
+		if(event.getScreen() instanceof PauseScreen&&MtclModClientConfig.DARKUP_MODE.get()){
+			Button loginBtn=Button.builder(
+					Component.literal("Login"),
+					button -> {
+						LocalPlayer player=event.getScreen().getMinecraft().player;
+						if(player!=null) player.connection.sendCommand("login "+MtclModClientConfig.DARKUP_LOGIN.get());
+					}
+			).bounds(event.getScreen().width-85,event.getScreen().height-25,80,20).build();
+			event.addListener(loginBtn);
+		}
 	}
 }
