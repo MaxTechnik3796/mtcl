@@ -47,7 +47,7 @@ public class StaffDetector{
 			if(findStaffRole(info,cleanTabName)!=null){
 				currentlyPresent.add(uuid);
 				if(ONLINE_STAFF.add(uuid)){
-					mc.player.displayClientMessage(Component.literal("§7[§2Server§7] §eAdmin online: §r").append(tabComponent),false);
+					mc.player.displayClientMessage(Component.literal("§8[§2Server§8] §eAdmin online: §r").append(tabComponent),false);
 					mc.player.playSound(SoundEvents.NOTE_BLOCK_PLING.value(),0.8F,1.5F);
 				}
 			}
