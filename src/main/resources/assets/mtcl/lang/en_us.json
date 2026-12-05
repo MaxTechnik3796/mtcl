@@ -3,6 +3,7 @@
 	"key.mtcl.backpack":"Open Backpack/Ender",
 	"key.mtcl.auto_frogport":"Toggle Auto Blank Frogport Mode",
 	"key.mtcl.item_info":"Open Item Info",
+	"key.mtcl.item_hitboxes":"Toggle Item Hitboxes",
 	"info.mtcl.on":"ON",
 	"info.mtcl.off":"OFF",
 	"info.mtcl.auto_frogport":"Auto Blank Frogport",
@@ -14,5 +15,6 @@
 	"info.mtcl.code.copy":"Copy",
 	"info.mtcl.code.changes":"Changes",
 	"info.mtcl.code.all":"All",
-	"info.mtcl.code.give":"Copy Give"
+	"info.mtcl.code.give":"Copy Give",
+	"info.mtcl.item_hitboxes":"Item Hitboxes"
 }

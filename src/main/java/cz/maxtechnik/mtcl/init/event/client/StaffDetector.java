@@ -15,7 +15,6 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import java.util.*;
 @EventBusSubscriber(Dist.CLIENT)
 public class StaffDetector{
-	// Klíčová slova rolí v tablistu (malými písmeny, bez barevných kódů)
 	private static final List<String> STAFF_ROLES=List.of(
 			"majitel",
 			"admin",
@@ -43,33 +42,26 @@ public class StaffDetector{
 		for(PlayerInfo info: connection.getOnlinePlayers()){
 			UUID uuid=info.getProfile().getId();
 			if(uuid.equals(selfId)) continue;
-			String cleanTabName=getCleanTabName(info);
-			String matchedRole=findStaffRole(info,cleanTabName);
-			if(matchedRole!=null){
+			Component tabComponent=getTabComponent(info);
+			String cleanTabName=tabComponent.getString().replaceAll("(?i)§[0-9a-fk-orx]","").trim();
+			if(findStaffRole(info,cleanTabName)!=null){
 				currentlyPresent.add(uuid);
-				// Pokud ještě nebyl v seznamu, právě se připojil nebo dostal roli
 				if(ONLINE_STAFF.add(uuid)){
-					mc.player.displayClientMessage(
-							Component.literal("§f§l[§b§lMT-Client§f§l] §eAdmin online: §f"+cleanTabName),
-							false
-					);
-					mc.player.playSound(SoundEvents.NOTE_BLOCK_PLING.value(),0.6F,1.5F);
+					mc.player.displayClientMessage(Component.literal("§7[§2Sever§7] §eAdmin online: §r").append(tabComponent),false);
+					mc.player.playSound(SoundEvents.NOTE_BLOCK_PLING.value(),0.8F,1.5F);
 				}
 			}
 		}
-		// Odstraní ty, kteří se odpojili (aby při dalším připojení znovu zaznělo upozornění)
 		ONLINE_STAFF.retainAll(currentlyPresent);
 	}
-	private static String getCleanTabName(PlayerInfo info){
-		Component displayName=info.getTabListDisplayName()!=null
+	private static Component getTabComponent(PlayerInfo info){
+		return info.getTabListDisplayName()!=null
 				?info.getTabListDisplayName()
 				:PlayerTeam.formatNameForTeam(info.getTeam(),Component.literal(info.getProfile().getName()));
-		return displayName.getString().replaceAll("(?i)§[0-9a-fk-orx]","").trim();
 	}
 	private static String findStaffRole(PlayerInfo info,String cleanTabName){
 		String lower=cleanTabName.toLowerCase(Locale.ROOT);
 		String playerName=info.getProfile().getName().toLowerCase(Locale.ROOT);
-		// Odstraní nick hráče, aby se role hledaly jen v prefixu/suffixu
 		String rankPart=lower.replace(playerName,"");
 		for(String role: STAFF_ROLES) if(rankPart.contains(role)) return role;
 		return null;
